@@ -1,0 +1,251 @@
+/* --- Global styles + typography --- */
+
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+/* Page background */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #e0f2ff; /* light blue */
+  color: #0f172a;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Make root fill the page */
+#root {
+  min-height: 100vh;
+}
+
+/* Headings */
+h1 {
+  font-size: 2.4rem;
+  font-weight: 600;
+}
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+h3 {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* Normal text */
+label,
+p,
+span {
+  font-size: 1rem;
+  color: #1f2933;
+}
+
+/* Subtle helper text */
+.text-sm {
+  font-size: 0.95rem;
+  color: #64748b;
+}
+
+/* Utility text sizes */
+.text-xs {
+  font-size: 0.85rem;
+}
+
+/* --- Layout --- */
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+.main-shell {
+  max-width: 1120px;
+  margin: 40px auto;
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+  padding: 0 1.25rem;
+}
+
+/* Left column (form) larger */
+.form-column {
+  flex: 3;
+}
+
+/* Right column (preview) smaller */
+.preview-column {
+  flex: 2;
+}
+
+/* Stack columns on small screens */
+@media (max-width: 768px) {
+  .main-shell {
+    flex-direction: column;
+  }
+}
+
+/* --- Card / panel styling --- */
+
+.bg-slate-900 {
+  background: #ffffff; /* white card */
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+}
+
+.border-slate-800 {
+  border-color: #e2e8f0;
+}
+
+/* Padding utilities */
+.p-6 {
+  padding: 1.5rem;
+}
+.md\:p-8 {
+  padding: 2rem;
+}
+
+/* --- Inputs & form controls --- */
+
+input,
+textarea,
+select {
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.6rem;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  color: #0f172a;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #9ca3af;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #4c8dff; /* light blue focus */
+  box-shadow: 0 0 0 1px #4c8dff33;
+}
+
+/* Form section separation */
+.form-section + .form-section {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 1.25rem;
+  margin-top: 0.75rem;
+}
+
+/* --- Buttons (light red / blue) --- */
+
+button {
+  font-size: 1rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+/* Primary (light red) */
+button.bg-slate-900 {
+  background: #ff6b81; /* light red */
+  color: #ffffff;
+}
+
+button.bg-slate-900:hover {
+  background: #ff546f;
+  box-shadow: 0 10px 25px rgba(255, 107, 129, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Secondary (light blue) */
+button.bg-blue-500 {
+  background: #4c8dff;
+  color: #ffffff;
+}
+
+button.bg-blue-500:hover {
+  background: #3976e5;
+  box-shadow: 0 10px 25px rgba(76, 141, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Template pills */
+.template-pill {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.9rem;
+}
+
+.template-pill--active {
+  border-color: #4c8dff;
+  background: #e0ecff;
+}
+
+/* --- Preview card (right side) --- */
+
+/* Outer colorful ring: white + light red + light blue */
+.preview-wrapper {
+  padding: 1px;
+  border-radius: 1.25rem;
+  background: linear-gradient(
+    135deg,
+    #ff6b81 0%,
+    #ffffff 40%,
+    #4c8dff 100%
+  );
+}
+
+/* Inner white card */
+.preview-inner {
+  border-radius: 1.15rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  padding: 1.6rem;
+}
+
+/* Small pill at top of preview */
+.preview-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(76, 141, 255, 0.12);
+  color: #1e293b;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+/* Links / small meta text */
+.preview-links span {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* Preview link buttons */
+.preview-link {
+  font-size: 0.9rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  text-decoration: none;
+  background: #ffffff;
+}
+
+.preview-link--primary {
+  border-color: #4c8dff;
+  background: #e0ecff;
+}
